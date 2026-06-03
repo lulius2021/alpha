@@ -26,7 +26,7 @@ export interface OnboardingConfig {
   branch?: string; // for Dienstgrade
   category?: string[]; // for CAT-Test
   questionCount?: number;
-  mode?: 'multipleChoice' | 'flashcard';
+  mode?: 'multipleChoice' | 'flashcard' | 'typing';
 }
 
 export interface AppState {

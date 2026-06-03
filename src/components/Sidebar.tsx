@@ -1,9 +1,37 @@
 import { useStore, getRankLabel } from '../store/useStore';
 
-const menuItems = [
-  { id: 'library' as const, label: 'Bibliothek', icon: '📚' },
-  { id: 'profile' as const, label: 'Profil', icon: '👤' },
-  { id: 'weaknesses' as const, label: 'Schwächen', icon: '⚡' },
+type ViewId = 'library' | 'profile' | 'weaknesses';
+
+const menuItems: { id: ViewId; title: string; icon: React.ReactNode }[] = [
+  {
+    id: 'library',
+    title: 'Bibliothek',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+    ),
+  },
+  {
+    id: 'profile',
+    title: 'Profil',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    ),
+  },
+  {
+    id: 'weaknesses',
+    title: 'Schwächen',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+    ),
+  },
 ];
 
 export default function Sidebar() {
@@ -12,50 +40,35 @@ export default function Sidebar() {
 
   return (
     <aside className="sidebar">
-      {/* Logo / Brand */}
-      <div className="sidebar-header">
-        <div className="logo-mark">
-          <svg width="36" height="36" viewBox="0 0 36 36">
-            <rect width="36" height="36" rx="4" fill="#d4af37"/>
-            <rect x="14" y="4" width="8" height="28" rx="2" fill="#0d1a0d"/>
-            <rect x="4" y="14" width="28" height="8" rx="2" fill="#0d1a0d"/>
-          </svg>
-        </div>
-        <div>
-          <div className="brand-name">Bundeswehr</div>
-          <div className="brand-sub">Lernportal</div>
-        </div>
+      <div className="sidebar-logo" title="Bundeswehr Lernportal">
+        <svg width="26" height="26" viewBox="0 0 36 36">
+          <rect width="36" height="36" rx="4" fill="#d4af37"/>
+          <rect x="14" y="4" width="8" height="28" rx="2" fill="#0d1a0d"/>
+          <rect x="4" y="14" width="28" height="8" rx="2" fill="#0d1a0d"/>
+        </svg>
       </div>
 
-      {/* Navigation */}
       <nav className="sidebar-nav">
         {menuItems.map(item => (
           <button
             key={item.id}
             onClick={() => setView(item.id)}
             className={`nav-item ${currentView === item.id ? 'nav-item-active' : ''}`}
+            title={item.title}
           >
-            <span className="nav-icon">{item.icon}</span>
-            <span>{item.label}</span>
+            {item.icon}
           </button>
         ))}
       </nav>
 
-      {/* XP / Rank footer */}
-      <div className="sidebar-footer">
-        <div className="rank-display">
-          <div className="rank-star">★</div>
-          <div>
-            <div className="rank-label">{rank}</div>
-            <div className="rank-xp">{totalXP} XP</div>
-          </div>
-        </div>
-        <div className="xp-bar-outer">
+      <div className="sidebar-footer" title={`${rank} · ${totalXP} XP`}>
+        <div className="sidebar-xp-track">
           <div
-            className="xp-bar-inner"
-            style={{ width: `${Math.min(100, (totalXP % 1000) / 10)}%` }}
+            className="sidebar-xp-fill"
+            style={{ height: `${Math.min(100, (totalXP % 1000) / 10)}%` }}
           />
         </div>
+        <span className="sidebar-rank-star">★</span>
       </div>
     </aside>
   );

@@ -18,7 +18,7 @@ export default function Onboarding() {
   const [branch, setBranch] = useState<Branch | 'Alle'>('Alle');
   const [selectedCats, setSelectedCats] = useState<string[]>(catCategories);
   const [questionCount, setQuestionCount] = useState(10);
-  const [mode, setMode] = useState<'multipleChoice' | 'flashcard'>('multipleChoice');
+  const [mode, setMode] = useState<'multipleChoice' | 'flashcard' | 'typing'>('multipleChoice');
 
   const toggleCat = (cat: string) => {
     setSelectedCats(prev =>
@@ -95,14 +95,14 @@ export default function Onboarding() {
           {/* Mode selection */}
           <div className="config-section">
             <h3 className="config-title">Übungsmodus</h3>
-            <div className="mode-cards">
+            <div className="mode-cards" style={{ gridTemplateColumns: currentModule === 'NATO-Alphabet' ? '1fr 1fr 1fr' : '1fr 1fr' }}>
               <button
                 className={`mode-card ${mode === 'multipleChoice' ? 'mode-card-active' : ''}`}
                 onClick={() => setMode('multipleChoice')}
               >
                 <div className="mode-icon">📋</div>
                 <div className="mode-name">Multiple Choice</div>
-                <div className="mode-desc">4 Antwortmöglichkeiten</div>
+                <div className="mode-desc">4 Antworten</div>
               </button>
               <button
                 className={`mode-card ${mode === 'flashcard' ? 'mode-card-active' : ''}`}
@@ -112,6 +112,16 @@ export default function Onboarding() {
                 <div className="mode-name">Karteikarten</div>
                 <div className="mode-desc">Selbst bewerten</div>
               </button>
+              {currentModule === 'NATO-Alphabet' && (
+                <button
+                  className={`mode-card ${mode === 'typing' ? 'mode-card-active' : ''}`}
+                  onClick={() => setMode('typing')}
+                >
+                  <div className="mode-icon">⌨️</div>
+                  <div className="mode-name">Tippen</div>
+                  <div className="mode-desc">Wort eintippen</div>
+                </button>
+              )}
             </div>
           </div>
 
