@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 export type ModuleType = 'Dienstgrade' | 'NATO-Alphabet' | 'Allgemeinwissen' | 'CAT-Test';
-export type ViewType = 'library' | 'onboarding' | 'training' | 'results' | 'profile' | 'weaknesses';
+export type ViewType = 'library' | 'onboarding' | 'training' | 'results' | 'profile' | 'weaknesses' | 'strava';
 
 export interface SessionResult {
   id: string;
