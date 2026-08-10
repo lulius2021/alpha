@@ -1,6 +1,6 @@
 import { useStore, getRankLabel } from '../store/useStore';
 
-type ViewId = 'library' | 'profile' | 'weaknesses';
+type ViewId = 'library' | 'profile' | 'weaknesses' | 'strava';
 
 const menuItems: { id: ViewId; title: string; icon: React.ReactNode }[] = [
   {
@@ -29,6 +29,15 @@ const menuItems: { id: ViewId; title: string; icon: React.ReactNode }[] = [
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+    ),
+  },
+  {
+    id: 'strava',
+    title: 'Strava',
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="17 3 8.5 15 12 15 7 21 15.5 9 12 9 17 3"/>
       </svg>
     ),
   },
